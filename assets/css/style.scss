@@ -50,3 +50,38 @@ blockquote {
 hr {
     background-color: #514478;
 }
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(1px 1px at 80px 100px, white, transparent),
+        radial-gradient(2px 2px at 150px 60px, #c4b5fd, transparent),
+        radial-gradient(1px 1px at 200px 150px, white, transparent);
+    background-size: 250px 250px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.3;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.markdown-body {
+    backdrop-filter: blur(12px);
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+::selection {
+    background: #8b5cf6;
+    color: white;
+}
